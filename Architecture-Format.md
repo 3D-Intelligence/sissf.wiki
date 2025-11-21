@@ -12,7 +12,7 @@ The architecture format is designed to:
 
 ## Format Structure
 
-Architecture can be embedded in scene-state files or stored separately. The structure is:
+Architecture can be embedded in [scene-state](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) files or stored separately. The structure is:
 
 ```json
 {
@@ -415,7 +415,7 @@ Ceiling surfaces define the top of rooms:
 
 ## Usage in Scene-State
 
-Architecture can be embedded or referenced in scene-state files:
+Architecture can be embedded or referenced in [scene-state](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) files:
 
 ### Embedded
 ```json

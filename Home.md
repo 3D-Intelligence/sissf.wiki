@@ -14,6 +14,7 @@
 # Components:
 1. [Scene State Format](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) - specifies the set of 3D model assets used in the scene together with their transforms
 1. [Architecture Format](https://github.com/3D-Intelligence/sissf/wiki/Architecture-Format) - defines the building geometry of scenes, including rooms, walls, floors, ceilings, and openings (doors/windows)
+1. [Scene Graph Format](https://github.com/3D-Intelligence/sissf/wiki/Scene-Graph-Format) - specifies the object-object and object-architecture relationships in the scene.
 
 # Preview
 ## Scene State Format

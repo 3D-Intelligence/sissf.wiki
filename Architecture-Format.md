@@ -1,8 +1,6 @@
-# Architecture Format
-
 The architecture format defines the building geometry of scenes, including rooms, walls, floors, ceilings, and openings (doors/windows).
 
-## Overview
+# Overview
 
 The architecture format is designed to:
 - Represent building geometry independent of furniture/objects
@@ -10,7 +8,7 @@ The architecture format is designed to:
 - Enable easy reconstruction of 3D geometry
 - Maintain material and room associations
 
-## Format Structure
+# Format Structure
 
 Architecture can be embedded in [scene-state](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) files or stored separately. The structure is:
 
@@ -30,7 +28,7 @@ Architecture can be embedded in [scene-state](https://github.com/3D-Intelligence
 }
 ```
 
-### Top-Level Fields
+## Top-Level Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -48,7 +46,7 @@ Architecture can be embedded in [scene-state](https://github.com/3D-Intelligence
 
 **Note:** In the current implementation, floors and ceilings are embedded within rooms, and the top-level `floors` and `ceilings` arrays are provided for backward compatibility.
 
-### Defaults
+## Defaults
 
 Default properties for architectural elements:
 
@@ -72,7 +70,7 @@ Default properties for architectural elements:
 }
 ```
 
-## Rooms
+# Rooms
 
 Rooms contain floors and ceilings and reference their associated walls:
 
@@ -115,7 +113,7 @@ Rooms contain floors and ceilings and reference their associated walls:
 }
 ```
 
-### Room Fields
+## Room Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -126,7 +124,7 @@ Rooms contain floors and ceilings and reference their associated walls:
 | `ceiling` | Ceiling | Yes | Ceiling surface for this room |
 | `metadata` | object | No | Optional metadata for the room |
 
-## Walls
+# Walls
 
 Walls are vertical planar segments that can have openings (doors/windows):
 
@@ -159,7 +157,7 @@ Walls are vertical planar segments that can have openings (doors/windows):
 }
 ```
 
-### Wall Fields
+## Wall Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -176,7 +174,7 @@ Walls are vertical planar segments that can have openings (doors/windows):
 
 **Note:** The wall extends vertically from y=0 to y=height. The two points define the base of the wall.
 
-## Openings (Doors/Windows)
+# Openings (Doors/Windows)
 
 Openings are parametrically defined cutouts in walls:
 
@@ -193,7 +191,7 @@ Openings are parametrically defined cutouts in walls:
 }
 ```
 
-### Opening Fields
+## Opening Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -206,7 +204,7 @@ Openings are parametrically defined cutouts in walls:
 | `elevation` | number | Yes | Center elevation from floor in meters |
 | `metadata` | object | No | Optional metadata for the opening |
 
-### Opening Parameters
+## Opening Parameters
 
 The parametric representation allows openings to be positioned independent of wall length:
 
@@ -223,13 +221,13 @@ The parametric representation allows openings to be positioned independent of wa
 
 - **elevation**: Center height of opening from floor (y=0)
 
-### Opening Placement Example
+## Opening Placement Example
 
 For a wall from (0, 0, 0) to (6, 0, 0) with height 2.7:
 - `mid=0.5, width=0.9` → opening from x=2.55 to x=3.45
 - `elevation=1.0, height=2.0` → opening from y=0.0 to y=2.0
 
-## Floors
+# Floors
 
 Floor surfaces define walkable areas:
 
@@ -251,7 +249,7 @@ Floor surfaces define walkable areas:
 }
 ```
 
-### Floor Fields
+## Floor Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -264,7 +262,7 @@ Floor surfaces define walkable areas:
 | `material_file_location` | string | No | Optional path to material file (local/remote storage location) |
 | `metadata` | object | No | Optional metadata for the floor |
 
-## Ceilings
+# Ceilings
 
 Ceiling surfaces define the top of rooms:
 
@@ -286,7 +284,7 @@ Ceiling surfaces define the top of rooms:
 }
 ```
 
-### Ceiling Fields
+## Ceiling Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -299,7 +297,7 @@ Ceiling surfaces define the top of rooms:
 | `material_file_location` | string | No | Optional path to material file (local/remote storage location) |
 | `metadata` | object | No | Optional metadata for the ceiling |
 
-## Complete Example
+# Complete Example
 
 ```json
 {
@@ -406,18 +404,18 @@ Ceiling surfaces define the top of rooms:
 }
 ```
 
-## Coordinate System
+# Coordinate System
 
 - **Y-up**: Vertical axis points upward
 - **Z-forward**: Forward/front direction
 - **Right-handed**: Cross(X, Y) = Z
 - **Units**: Meters (configurable via `scale_to_meters`)
 
-## Usage in Scene-State
+# Usage in Scene-State
 
 Architecture can be embedded or referenced in [scene-state](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) files:
 
-### Embedded
+## Embedded
 ```json
 {
   "format": "sceneState",
@@ -431,7 +429,7 @@ Architecture can be embedded or referenced in [scene-state](https://github.com/3
 }
 ```
 
-### Referenced
+## Referenced
 ```json
 {
   "format": "sceneState",

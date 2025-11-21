@@ -1,12 +1,9 @@
-# `sissf` - Spatial Intelligence Scene-State Format
-
-
-## What is the Spatial Intelligence Scene State Format?
+# What is the Spatial Intelligence Scene State Format?
 
 * A lightweight, platform-agnostic, human and machine readable 3D scene representation standard
 * A Python library for working with the Spatial Intelligence Scene State Format
 
-## Features:
+# Features:
 * Parse and generate scene-state files with 3D model instances and transforms
 * Support for architecture definitions (rooms, walls, floors, ceilings)
 * Supports parent-child hierarchies for object relationships
@@ -14,12 +11,12 @@
 * Geometry utilities for 3D bounding boxes, points, and transforms
 * Quaternion-based rotations for accurate transformations
 
-## Components:
+# Components:
 1. [Scene State Format](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format) - specifies the set of 3D model assets used in the scene together with their transforms
 1. [Architecture Format](https://github.com/3D-Intelligence/sissf/wiki/Architecture-Format) - defines the building geometry of scenes, including rooms, walls, floors, ceilings, and openings (doors/windows)
 
-## Preview
-### Scene State Format
+# Preview
+## Scene State Format
 ```json
 {
   "format": "sceneState",
@@ -27,7 +24,7 @@
   "arch": { ... }        // Architecture
 }
 ```
-### Python Library
+## Python Library
 ```python
 from sissf import SceneState, Architecture, ModelInstance, ArchRoom
 
@@ -49,6 +46,6 @@ scene.add_instance(sofa)
 scene.to_dict()
 ```
 
-## Credits:
+# Credits:
 * Inspired by the [Smart Scenes Scene State Format](https://github.com/smartscenes/sstk/wiki/Scene-State-Format)
 * Code implementation based on [`libsg`](https://github.com/smartscenes/libsg)

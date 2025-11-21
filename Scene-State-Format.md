@@ -1,8 +1,6 @@
-# Scene-State Format
-
 The scene-state format specifies the set of 3D model assets used in the scene together with their transforms.
 
-## Overview
+# Overview
 
 The scene-state format is designed to be a lightweight, standardized representation of scenes that:
 - Uses quaternion rotations for accurate, gimbal-lock-free transformations
@@ -10,7 +8,7 @@ The scene-state format is designed to be a lightweight, standardized representat
 - Can embed or reference architecture data
 - Maintains compatibility with multiple asset sources (Objaverse, AI2-THOR, etc.)
 
-## Format Structure
+# Format Structure
 
 The scene-state file has three top-level sections:
 
@@ -22,7 +20,7 @@ The scene-state file has three top-level sections:
 }
 ```
 
-## Scene Section
+# Scene Section
 
 The `scene` section contains metadata and object instances:
 
@@ -43,7 +41,7 @@ The `scene` section contains metadata and object instances:
 }
 ```
 
-### Scene Metadata Fields
+## Scene Metadata Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -58,7 +56,7 @@ The `scene` section contains metadata and object instances:
 | `selected` | string[] | Optional list of selected object IDs |
 | `metadata` | object | Optional metadata for the entire scene |
 
-## Object Instances (ModelInstance)
+# Object Instances (ModelInstance)
 
 Each object in the scene is represented as a `ModelInstance`:
 
@@ -79,7 +77,7 @@ Each object in the scene is represented as a `ModelInstance`:
 }
 ```
 
-### ModelInstance Fields
+## ModelInstance Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -91,7 +89,7 @@ Each object in the scene is represented as a `ModelInstance`:
 | `asset_file_location` | string | No | Optional path to asset file (local/remote storage location) |
 | `metadata` | object | No | Additional metadata (kinematic, etc.) |
 
-### Model ID Format
+## Model ID Format
 
 The `model_id` field uses a standardized format: `source.asset_id`
 
@@ -105,7 +103,7 @@ This is automatically converted from holodeck's format:
 - `ThorObject_Sofa_1` → `ai2thor.Sofa_1`
 - `other_asset` → `holodeck.other_asset`
 
-### Transform
+## Transform
 
 The transform contains both explicit rotation/translation/scale vectors and a 4x4 transformation matrix:
 
@@ -123,7 +121,7 @@ The transform contains both explicit rotation/translation/scale vectors and a 4x
 - **Matrix** is in **column-major** order (16 elements)
 - The matrix is computed from rotation, translation, and scale
 
-### Parent ID Hierarchy
+## Parent ID Hierarchy
 
 The `parent_id` field establishes hierarchical relationships:
 
@@ -140,11 +138,11 @@ This enables:
 - Grouping and selection
 - Physics simulation hierarchies
 
-## Architecture Section
+# Architecture Section
 
 The architecture can be embedded or referenced. See [Architecture-Format.md](Architecture-Format.md) for details.
 
-### Embedded Architecture
+## Embedded Architecture
 
 ```json
 {
@@ -163,7 +161,7 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](Arc
 }
 ```
 
-### Referenced Architecture
+## Referenced Architecture
 
 ```json
 {
@@ -173,7 +171,7 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](Arc
 }
 ```
 
-## Complete Example
+# Complete Example
 
 ```json
 {
@@ -233,7 +231,7 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](Arc
 }
 ```
 
-## Coordinate System
+# Coordinate System
 
 - **Y-up**: Vertical axis points upward
 - **Z-forward**: Forward/front direction (scene uses Z=-1 as front)

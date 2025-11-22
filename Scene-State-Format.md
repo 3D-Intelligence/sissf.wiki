@@ -17,6 +17,7 @@ The scene-state file has three top-level sections:
   "format": "sceneState",
   "scene": { ... },      // Object instances and metadata
   "arch": { ... }        // Architecture (optional, can be ref or embedded)
+  "scene_graph": { ... }  // Scene graph (optional, semantic relationships)
 }
 ```
 
@@ -140,7 +141,7 @@ This enables:
 
 # Architecture Section
 
-The architecture can be embedded or referenced. See [Architecture-Format.md](Architecture-Format.md) for details.
+The architecture can be embedded or referenced. See [Architecture-Format.md](https://github.com/3D-Intelligence/sissf/wiki/Architecture-Format) for details.
 
 ## Embedded Architecture
 
@@ -170,6 +171,54 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](Arc
   }
 }
 ```
+
+## Scene Graph Section
+
+The scene graph can optionally be embedded to capture semantic and spatial relationships between objects. See [Scene-Graph-Format.md](https://github.com/3D-Intelligence/sissf/wiki/Scene-Graph-Format) for details.
+
+### Embedded Scene Graph
+
+```json
+{
+  "scene_graph": {
+    "id": "unique-graph-id",
+    "room_type": "living room",
+    "objects": [
+      {
+        "id": "0",
+        "name": "sofa",
+        "attributes": ["floor", "furniture"],
+        "description": "A comfortable three-seat sofa",
+        "metadata": {}
+      },
+      {
+        "id": "1",
+        "name": "pillow",
+        "attributes": ["small", "soft"],
+        "description": "A decorative throw pillow",
+        "metadata": {}
+      }
+    ],
+    "relationships": [
+      {
+        "id": "0",
+        "type": "on",
+        "subject_id": "1",
+        "target_id": "0",
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  }
+}
+```
+
+**Key Points:**
+- The scene graph is **optional** and complements the scene state
+- Scene graph objects can reference model instances through matching names/IDs
+- Relationships capture semantic connections (e.g., "on", "near", "inside")
+- Can be used for spatial reasoning, object queries, and scene understanding
+- The scene graph provides a higher-level semantic layer over the geometric scene state
 
 # Complete Example
 
@@ -227,6 +276,40 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](Arc
   },
   "arch": {
     "ref": "architecture.json"
+  },
+  "scene_graph": {
+    "id": "51e2f26f-5853-0eb4-d02a-d922433aaf42-graph",
+    "room_type": "living room",
+    "objects": [
+      {
+        "id": "0",
+        "name": "sofa",
+        "attributes": ["floor", "furniture", "seating"],
+        "description": "A comfortable three-seat sofa",
+        "metadata": {
+          "model_instance_id": "sofa-0 (living room)"
+        }
+      },
+      {
+        "id": "1",
+        "name": "coffee table",
+        "attributes": ["floor", "furniture", "table"],
+        "description": "A coffee table in front of the sofa",
+        "metadata": {
+          "model_instance_id": "coffee_table-0 (living room)"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "0",
+        "type": "near",
+        "subject_id": "1",
+        "target_id": "0",
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
   }
 }
 ```

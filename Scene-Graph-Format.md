@@ -1,5 +1,14 @@
 The scene graph format specifies the [object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance)-[object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance) and [object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance)-[architecture](https://github.com/3D-Intelligence/sissf/wiki/Architecture-Format) relationships in the scene.
 
+## Overview
+
+The scene-graph format is designed to:
+- Represent semantic structure of scenes independent of 3D geometry
+- Enable LLMs to define spatial and functional constraints
+- Support downstream layout generation and constraint solving
+- Maintain compatibility with multiple scene graph vocabularies
+- Provide a flexible intermediate step between text and 3D scenes
+
 ## Format Structure
 
 Scene graphs can be embedded in other formats or stored separately. The structure is:

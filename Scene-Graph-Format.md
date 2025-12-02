@@ -1,6 +1,6 @@
 The scene graph format specifies the [object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance)-[object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance) and [object](https://github.com/3D-Intelligence/sissf/wiki/Scene-State-Format#object-instances-modelinstance)-[architecture](https://github.com/3D-Intelligence/sissf/wiki/Architecture-Format) relationships in the scene.
 
-## Overview
+# Overview
 
 The scene-graph format is designed to:
 - Represent semantic structure of scenes independent of 3D geometry
@@ -9,7 +9,7 @@ The scene-graph format is designed to:
 - Maintain compatibility with multiple scene graph vocabularies
 - Provide a flexible intermediate step between text and 3D scenes
 
-## Format Structure
+# Format Structure
 
 Scene graphs can be embedded in other formats or stored separately. The structure is:
 
@@ -23,7 +23,7 @@ Scene graphs can be embedded in other formats or stored separately. The structur
 }
 ```
 
-## Top-Level Fields
+# Top-Level Fields
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -33,7 +33,7 @@ Scene graphs can be embedded in other formats or stored separately. The structur
 | `relationships` | Relationship[] | Array of relationship edges between objects |
 | `metadata` | object | Optional metadata for the entire scene graph |
 
-## Scene Objects
+# Scene Objects
 
 Each object in the scene graph is a semantic node representing an entity (furniture, fixture, etc.):
 
@@ -48,7 +48,7 @@ Each object in the scene graph is a semantic node representing an entity (furnit
 }
 ```
 
-### SceneObject Fields
+## SceneObject Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -59,7 +59,7 @@ Each object in the scene graph is a semantic node representing an entity (furnit
 | `embedding` | number[] | No | Optional feature embedding for ML pipelines |
 | `metadata` | object | No | Additional metadata for the object |
 
-### Attributes
+## Attributes
 
 Attributes provide additional semantic information:
 
@@ -71,7 +71,7 @@ Attributes provide additional semantic information:
 }
 ```
 
-## Relationships
+# Relationships
 
 Relationships are directed edges connecting two objects:
 
@@ -87,7 +87,7 @@ Relationships are directed edges connecting two objects:
 }
 ```
 
-### Relationship Fields
+## Relationship Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
@@ -99,7 +99,7 @@ Relationships are directed edges connecting two objects:
 | `embedding` | number[] | No | Optional feature embedding for ML pipelines |
 | `metadata` | object | No | Additional metadata for the relationship |
 
-### Relationship Direction
+## Relationship Direction
 
 Relationships are **directed** from subject to target:
 
@@ -114,9 +114,9 @@ Relationships are **directed** from subject to target:
 Reading direction: `{subject} {type} {target}`
 - Example: `nightstand left of bed`
 
-### Common Relationship Types
+## Common Relationship Types
 
-#### Spatial - Horizontal
+### Spatial - Horizontal
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -125,7 +125,7 @@ Reading direction: `{subject} {type} {target}`
 | `closely left of` | Subject is immediately adjacent on the left | `chair closely left of table` |
 | `closely right of` | Subject is immediately adjacent on the right | `monitor closely right of keyboard` |
 
-#### Spatial - Depth
+### Spatial - Depth
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -134,7 +134,7 @@ Reading direction: `{subject} {type} {target}`
 | `closely in front of` | Subject is immediately in front | `ottoman closely in front of armchair` |
 | `closely behind` | Subject is immediately behind | `console_table closely behind sofa` |
 
-#### Spatial - Vertical
+### Spatial - Vertical
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -143,7 +143,7 @@ Reading direction: `{subject} {type} {target}`
 | `on` | Subject is resting on target surface | `lamp on nightstand` |
 | `under` | Subject is underneath target | `storage_box under bed` |
 
-#### Spatial - Containment
+### Spatial - Containment
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -151,7 +151,7 @@ Reading direction: `{subject} {type} {target}`
 | `inside` | Subject is contained within target | `books inside bookshelf` |
 | `contains` | Subject contains target (inverse of `in`) | `wardrobe contains clothes` |
 
-#### Spatial - Proximity
+### Spatial - Proximity
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -160,7 +160,7 @@ Reading direction: `{subject} {type} {target}`
 | `around` | Subject is positioned around target | `chairs around dining_table` |
 | `facing` | Subject is oriented toward target | `tv_stand facing sofa` |
 
-#### Functional
+### Functional
 
 | Type | Description | Example |
 |------|-------------|---------|
@@ -169,7 +169,7 @@ Reading direction: `{subject} {type} {target}`
 | `part of` | Subject is a component of target | `drawer part of dresser` |
 | `aligned with` | Subject is aligned with target | `nightstands aligned with bed` |
 
-### Reflexive Relationships
+## Reflexive Relationships
 
 For bidirectional constraints, include both directions:
 
@@ -194,7 +194,7 @@ Common reflexive pairs:
 - `above` ↔ `below`
 - `in` ↔ `contains`
 
-## Complete Example
+# Complete Example
 
 ```json
 {

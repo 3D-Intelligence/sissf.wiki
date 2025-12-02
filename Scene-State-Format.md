@@ -10,13 +10,13 @@ The scene-state format is designed to be a lightweight, standardized representat
 
 # Format Structure
 
-The scene-state file has three top-level sections:
+The scene-state file has four top-level sections:
 
 ```json
 {
   "format": "sceneState",
-  "scene": { ... },      // Object instances and metadata
-  "arch": { ... }        // Architecture (optional, can be ref or embedded)
+  "scene": { ... },       // Object instances and metadata
+  "arch": { ... },        // Architecture (optional, can be ref or embedded)
   "scene_graph": { ... }  // Scene graph (optional, semantic relationships)
 }
 ```
@@ -29,7 +29,7 @@ The `scene` section contains metadata and object instances:
 {
   "scene": {
     "id": "unique-scene-id",
-    "version": "0.0.1",
+    "version": "scene@0.0.1",
     "up": { "x": 0.0, "y": 1.0, "z": 0.0 },
     "front": { "x": 0.0, "y": 0.0, "z": -1.0 },
     "unit": 1.0,
@@ -47,7 +47,7 @@ The `scene` section contains metadata and object instances:
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | Unique identifier for the scene |
-| `version` | string | Scene format version (e.g., "0.0.1") |
+| `version` | string | Scene format version (e.g., "scene@0.0.1") |
 | `up` | Point3D | Up vector (typically {x:0, y:1, z:0} for Y-up) |
 | `front` | Point3D | Front vector (typically {x:0, y:0, z:-1}) |
 | `unit` | number | Scale to meters (1.0 = meters, 0.0254 = inches) |
@@ -90,7 +90,7 @@ Each object in the scene is represented as a `ModelInstance`:
 | `asset_file_location` | string | No | Optional path to asset file (local/remote storage location) |
 | `metadata` | object | No | Additional metadata (kinematic, etc.) |
 
-## Model ID Format
+### Model ID Format
 
 The `model_id` field uses a standardized format: `source.asset_id`
 
@@ -104,7 +104,7 @@ This is automatically converted from holodeck's format:
 - `ThorObject_Sofa_1` → `ai2thor.Sofa_1`
 - `other_asset` → `holodeck.other_asset`
 
-## Transform
+### Transform
 
 The transform contains both explicit rotation/translation/scale vectors and a 4x4 transformation matrix:
 
@@ -122,7 +122,7 @@ The transform contains both explicit rotation/translation/scale vectors and a 4x
 - **Matrix** is in **column-major** order (16 elements)
 - The matrix is computed from rotation, translation, and scale
 
-## Parent ID Hierarchy
+### Parent ID Hierarchy
 
 The `parent_id` field establishes hierarchical relationships:
 
@@ -149,7 +149,7 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](htt
 {
   "arch": {
     "id": "unique-arch-id",
-    "version": "0.0.1",
+    "version": "arch@0.0.1",
     "up": [0.0, 1.0, 0.0],
     "front": [0.0, 0.0, -1.0],
     "scale_to_meters": 1.0,
@@ -172,43 +172,45 @@ The architecture can be embedded or referenced. See [Architecture-Format.md](htt
 }
 ```
 
-## Scene Graph Section
+# Scene Graph Section
 
 The scene graph can optionally be embedded to capture semantic and spatial relationships between objects. See [Scene-Graph-Format.md](https://github.com/3D-Intelligence/sissf/wiki/Scene-Graph-Format) for details.
 
-### Embedded Scene Graph
+## Embedded Scene Graph
 
 ```json
 {
   "scene_graph": {
-    "id": "unique-graph-id",
-    "room_type": "living room",
-    "objects": [
-      {
-        "id": "0",
-        "name": "sofa",
-        "attributes": ["floor", "furniture"],
-        "description": "A comfortable three-seat sofa",
-        "metadata": {}
-      },
-      {
-        "id": "1",
-        "name": "pillow",
-        "attributes": ["small", "soft"],
-        "description": "A decorative throw pillow",
-        "metadata": {}
-      }
-    ],
-    "relationships": [
-      {
-        "id": "0",
-        "type": "on",
-        "subject_id": "1",
-        "target_id": "0",
-        "metadata": {}
-      }
-    ],
-    "metadata": {}
+    "unique-graph-id": {
+      "id": "unique-graph-id",
+      "room_type": "living room",
+      "objects": [
+        {
+          "id": "0",
+          "name": "sofa",
+          "attributes": ["floor", "furniture"],
+          "description": "A comfortable three-seat sofa",
+          "metadata": {}
+        },
+        {
+          "id": "1",
+          "name": "pillow",
+          "attributes": ["small", "soft"],
+          "description": "A decorative throw pillow",
+          "metadata": {}
+        }
+      ],
+      "relationships": [
+        {
+          "id": "0",
+          "type": "on",
+          "subject_id": "1",
+          "target_id": "0",
+          "metadata": {}
+        }
+      ],
+      "metadata": {}
+    }
   }
 }
 ```
@@ -227,7 +229,7 @@ The scene graph can optionally be embedded to capture semantic and spatial relat
   "format": "sceneState",
   "scene": {
     "id": "51e2f26f-5853-0eb4-d02a-d922433aaf42",
-    "version": "0.0.1",
+    "version": "scene@0.0.1",
     "up": { "x": 0.0, "y": 1.0, "z": 0.0 },
     "front": { "x": 0.0, "y": 0.0, "z": -1.0 },
     "unit": 1.0,
@@ -278,38 +280,40 @@ The scene graph can optionally be embedded to capture semantic and spatial relat
     "ref": "architecture.json"
   },
   "scene_graph": {
-    "id": "51e2f26f-5853-0eb4-d02a-d922433aaf42-graph",
-    "room_type": "living room",
-    "objects": [
-      {
-        "id": "0",
-        "name": "sofa",
-        "attributes": ["floor", "furniture", "seating"],
-        "description": "A comfortable three-seat sofa",
-        "metadata": {
-          "model_instance_id": "sofa-0 (living room)"
+    "51e2f26f-5853-0eb4-d02a-d922433aaf42-graph": {
+      "id": "51e2f26f-5853-0eb4-d02a-d922433aaf42-graph",
+      "room_type": "living room",
+      "objects": [
+        {
+          "id": "0",
+          "name": "sofa",
+          "attributes": ["floor", "furniture", "seating"],
+          "description": "A comfortable three-seat sofa",
+          "metadata": {
+            "model_instance_id": "sofa-0 (living room)"
+          }
+        },
+        {
+          "id": "1",
+          "name": "coffee table",
+          "attributes": ["floor", "furniture", "table"],
+          "description": "A coffee table in front of the sofa",
+          "metadata": {
+            "model_instance_id": "coffee_table-0 (living room)"
+          }
         }
-      },
-      {
-        "id": "1",
-        "name": "coffee table",
-        "attributes": ["floor", "furniture", "table"],
-        "description": "A coffee table in front of the sofa",
-        "metadata": {
-          "model_instance_id": "coffee_table-0 (living room)"
+      ],
+      "relationships": [
+        {
+          "id": "0",
+          "type": "near",
+          "subject_id": "1",
+          "target_id": "0",
+          "metadata": {}
         }
-      }
-    ],
-    "relationships": [
-      {
-        "id": "0",
-        "type": "near",
-        "subject_id": "1",
-        "target_id": "0",
-        "metadata": {}
-      }
-    ],
-    "metadata": {}
+      ],
+      "metadata": {}
+    }
   }
 }
 ```

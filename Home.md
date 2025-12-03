@@ -1,7 +1,7 @@
 # What is the Spatial Intelligence Scene State Format?
 
 * A lightweight, platform-agnostic, human and machine readable 3D scene representation standard
-* A Python library for working with the Spatial Intelligence Scene State Format
+* A [Python library](https://pypi.org/project/sissf/) for working with the Spatial Intelligence Scene State Format (`pip install sissf`)
 
 # Features:
 * Parse and generate scene-state files with 3D model instances and transforms
